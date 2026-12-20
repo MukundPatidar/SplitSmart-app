@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../routes/app_pages.dart';
-import '../../../services/api/auth_service.dart';
+import '../../../data/services/api/auth_service.dart';
 import '../../../utils/validator.dart';
 
 class SignupController extends GetxController {
   SignupController({AuthService? authService})
-      : _authService = authService ?? AuthService();
+    : _authService = authService ?? AuthService();
 
   final AuthService _authService;
 

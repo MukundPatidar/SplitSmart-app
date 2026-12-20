@@ -45,4 +45,19 @@ abstract final class Validator {
     }
     return null;
   }
+
+  /// Validates a group name (3 to 100 characters).
+  static String? groupName(String? value) {
+    final text = (value ?? '').trim();
+    if (text.isEmpty) {
+      return 'Please enter a group name';
+    }
+    if (text.length < 3) {
+      return 'Group name must be at least 3 characters';
+    }
+    if (text.length > 100) {
+      return 'Group name must be at most 100 characters';
+    }
+    return null;
+  }
 }

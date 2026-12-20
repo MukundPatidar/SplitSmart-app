@@ -3,24 +3,17 @@ import 'package:get/get.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'app/core/theme/theme.dart';
+import 'app/data/services/api/auth_service.dart';
 import 'app/routes/app_pages.dart';
-import 'app/services/api/auth_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final isLoggedIn = await AuthService().isLoggedIn();
-  runApp(
-    MyApp(
-      initialRoute: isLoggedIn ? Routes.home : Routes.LOGIN,
-    ),
-  );
+  runApp(MyApp(initialRoute: isLoggedIn ? Routes.home : Routes.LOGIN));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({
-    super.key,
-    this.initialRoute = AppPages.initial,
-  });
+  const MyApp({super.key, this.initialRoute = AppPages.initial});
 
   final String initialRoute;
 
